@@ -165,7 +165,7 @@ public class Read {
         // Vehicle without Trailer
         if (var.equals("Distance_FrontAxle_CargoSpace")) {
             l_f = scanner.nextInt();
-            final int volume = l * w * h;
+            final long volume = (long)l * w * h;
 
             var = scanner.nextLine();
             if (var.isEmpty())	                                return new Vehicle(l, w, h, D, volume, wheelbase, lim_frontAxle, lim_rearAxle, l_f);
@@ -206,7 +206,7 @@ public class Read {
             var = scanner.next();
             if (var.equals("Mass_Trailer"))						    mass_trailer = scanner.nextDouble();
 
-            int volume = l * w * h;
+            long volume = (long)l * w * h;
             return new Vehicle(l, w, h, D, volume, wheelbase, lim_frontAxle, lim_rearAxle, lim_trailer, l_kingpin_RA, l_kingpin_TA,
                     l_cargo_TA, l_tractor_RA, l_trailer_TA, mass_tractor, mass_trailer);
 
@@ -230,7 +230,7 @@ public class Read {
         int dueDate         = scanner.nextInt();
         int serviceTime     = scanner.nextInt();
         float demandedMass  = scanner.nextFloat();
-        int demandedVolume  = scanner.nextInt();
+        double demandedVolume  = scanner.nextDouble();
 
         return new Customer(id, x, y, demand, readyTime, dueDate, serviceTime, demandedMass, demandedVolume);
     }

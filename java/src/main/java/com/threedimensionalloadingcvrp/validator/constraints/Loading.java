@@ -762,8 +762,7 @@ public class Loading {
             }
             // Distribute Mass
             else {
-                double width = item.getMax().getY() - item.getMin().getY();
-                double left_area = (W_half - item.getMin().getY()) * width;
+                double left_area = (W_half - item.getMin().getY()) * item.getL();
                 double part = left_area / ((double) item.getW() * item.getL());
                 double mass_left = part * item.getMass();
                 tour.setMass_L(tour.getMass_L() + mass_left);

@@ -2,6 +2,7 @@ package com.threedimensionalloadingcvrp.validator.model;
 
 import lombok.Getter;
 
+
 /**
  * The type Vehicle.
  */
@@ -20,7 +21,7 @@ public class Vehicle {
 	private double D;
 
 	/** Volume of Cargo Space */
-	private int	   load_volume;
+	private long load_volume;
 
     // Axle Weight Consideration
 	/** Wheelbase (Distance between Axles) */
@@ -76,7 +77,7 @@ public class Vehicle {
 	 * @param lim_rearAxle  the limit for rear axle
 	 * @param l_FA_cargo    the distance between front axle and cargo space
 	 */
-	public Vehicle(final int l, final int w, final int h, final double d, final int load_volume, final int wheelbase, final double lim_frontAxle, final double lim_rearAxle, final int l_FA_cargo) {
+	public Vehicle(final int l, final int w, final int h, final double d, final long load_volume, final int wheelbase, final double lim_frontAxle, final double lim_rearAxle, final int l_FA_cargo) {
 		this.l = l;
 		this.w = w;
 		this.h = h;
@@ -113,7 +114,7 @@ public class Vehicle {
 	 * @param l_tractor_RA  the distance between center of mass of tractor and rear axle.
 	 * @param mass_tractor  the mass of the tractor
 	 */
-	public Vehicle(final int l, final int w, final int h, final double d, final int load_volume, final int wheelbase, final double lim_frontAxle, final double lim_rearAxle, final int l_FA_cargo, final int l_tractor_RA, final double mass_tractor) {
+	public Vehicle(final int l, final int w, final int h, final double d, final long load_volume, final int wheelbase, final double lim_frontAxle, final double lim_rearAxle, final int l_FA_cargo, final int l_tractor_RA, final double mass_tractor) {
 		this(l, w, h, d, load_volume, wheelbase, lim_frontAxle, lim_rearAxle, l_FA_cargo);
 		this.l_tractor_RA = l_tractor_RA;
 		this.mass_tractor = mass_tractor;
@@ -140,7 +141,7 @@ public class Vehicle {
 	 * @param mass_tractor    the mass of the truck
 	 * @param mass_trailer    the mass of the trailer
 	 */
-	public Vehicle(final int l, final int w, final int h, final double d, final int load_volume, final int wheelbase, final double lim_frontAxle, final double lim_rearAxle, final double lim_trailerAxle, final int l_kingpin_RA, final int l_kingpin_TA, final int l_cargo_TA, final int l_truck_RA, final int l_trailer_TA, final double mass_tractor, final double mass_trailer) {
+	public Vehicle(final int l, final int w, final int h, final double d, final long load_volume, final int wheelbase, final double lim_frontAxle, final double lim_rearAxle, final double lim_trailerAxle, final int l_kingpin_RA, final int l_kingpin_TA, final int l_cargo_TA, final int l_truck_RA, final int l_trailer_TA, final double mass_tractor, final double mass_trailer) {
 		this.l = l;
 		this.w = w;
 		this.h = h;

@@ -94,7 +94,7 @@ public class Item {
         max = new Point(0, 0, 0);
         this.support = 0;
         this.sumLoad = 0;
-        this.load = new ArrayList<>(Collections.nCopies(this.l * this.w, 0.0));
+        this.load = new ArrayList<>(Collections.nCopies(1, 0.0));
         itemsAbove = new HashSet<>();
         itemsBelow = new HashSet<>();
         itemsFront = new HashSet<>();
