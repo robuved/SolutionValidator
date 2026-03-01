@@ -129,7 +129,7 @@ namespace validator {
 		getline(inputFile, line); iss.clear(); iss.str(line); iss >> var;
 		if (var == "Distance_FrontAxle_CargoSpace") {
 			iss >> l_f;
-			const unsigned int volume = l * w * h;
+			const unsigned long long volume = (long long)l * w * h;
 
 			getline(inputFile, line);
 			if (line.empty())							return Vehicle(l, w, h, D, volume, wheelbase, lim_frontAxle, lim_rearAxle, l_f);
@@ -171,7 +171,7 @@ namespace validator {
 
 			getline(inputFile, line);
 
-			const unsigned int volume = l * w * h;
+			const unsigned long long volume = (long long)l * w * h;
 			return Vehicle(l, w, h, D, volume, wheelbase, lim_frontAxle, lim_rearAxle, lim_trailer, l_kingpin_RA, l_kingpin_TA,
 				l_cargo_TA, l_tractor_RA, l_trailer_TA, mass_tractor, mass_trailer);
 		}

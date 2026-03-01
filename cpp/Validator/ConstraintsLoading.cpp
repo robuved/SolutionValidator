@@ -6,7 +6,7 @@
 
 bool validator::ConstraintsLoading::checkLoadingConstraints(Solution& solution, const ConstraintSet& cSet, Instance& instance, const bool& msg) {
 	const unsigned int scaleFactor = getScaleFactor(instance.vehicle.h);
-
+	bool feasible = true;
 	for (auto& tour : solution.tours) {
 		tour.feasible = true;
 		
@@ -17,27 +17,35 @@ bool validator::ConstraintsLoading::checkLoadingConstraints(Solution& solution, 
 		}
 
 		const unsigned int endPos = tour.item_ids.size();
-		for (const auto item_id : tour.item_ids) {
+		for (int i = 0; i < tour.item_ids.size(); i++) {
+			auto& item_id = tour.item_ids.at(i);
 			auto& currentItem = instance.items.at(item_id);
-			if (!checkVehicleWalls(currentItem, instance.vehicle, msg)
-				|| !checkMaxCoordinates(currentItem, msg)
-				|| !checkDimensions(currentItem, msg)
-				|| !checkOverlapping(currentItem, tour, endPos, instance, msg)
-				|| !checkAxleWeights(currentItem, tour, cSet.axle_weights, instance, msg)
-				|| !checkBalancedLoading(currentItem, tour, cSet.balanced_loading, cSet.balanced_part, instance, msg)
-				|| !checkUnloadingSequence(currentItem, tour, endPos, cSet.uSequence, instance, msg)
-				|| !checkReachability(currentItem, tour, cSet.lambda * scaleFactor, cSet.reachability, instance, msg)
-				|| !checkVStability(currentItem, cSet.vStability, cSet.alpha, instance, msg)
-				|| !checkStacking(currentItem, tour, endPos, cSet.stacking, instance, msg)) {
-				if (msg) std::cerr << "Solution is NOT feasible according Loading Constraints." << std::endl;
-				tour.feasible = false;
-				return false;
-			}
+			bool valid = true;
+			valid = checkVehicleWalls(currentItem, instance.vehicle, msg) && valid;
+			valid = checkMaxCoordinates(currentItem, msg) && valid;
+			valid = checkDimensions(currentItem, msg) && valid;
+			valid = checkOverlapping(currentItem, tour, endPos, instance, msg) && valid;
+			bool check_axles = item_id == tour.item_ids.at(tour.item_ids.size() - 1);
+			valid = checkAxleWeights(currentItem, tour, cSet.axle_weights, instance, msg, check_axles) && valid;
+			valid = checkBalancedLoading(currentItem, tour, cSet.balanced_loading, cSet.balanced_part, instance, msg) && valid;
+			valid = checkUnloadingSequence(currentItem, tour, endPos, cSet.uSequence, instance, msg) && valid;
+			valid = checkReachability(currentItem, tour, cSet.lambda * scaleFactor, cSet.reachability, instance, msg) && valid;
+			valid = checkVStability(currentItem, cSet.vStability, cSet.alpha, instance, msg) && valid;
+			valid = checkStacking(currentItem, tour, endPos, cSet.stacking, instance, msg) && valid;
+			tour.feasible = valid;
+			if (!valid)  std::cerr << "Tour " << tour.id << " infeasible." << std::endl;
+
+			feasible = feasible && valid;
 		}
 	}
 
-	if (msg) std::cout << "Solution is feasible according Loading Constraints." << std::endl;
-	return true;
+	if (msg)
+		if (feasible)
+			std::cout << "Solution is feasible according Loading Constraints." << std::endl;
+		else
+			std::cerr << "Solution is NOT feasible according Loading Constraints." << std::endl;
+
+	return feasible;
 }
 
 void validator::ConstraintsLoading::getRelevantItems(Item& item, Tour& tour, const unsigned int& tourEndPos, Instance& instance) {
@@ -450,7 +458,7 @@ int validator::ConstraintsLoading::calcSupportArea(const Item& current, const It
 	return std::max(area, 0);
 }
 
-bool validator::ConstraintsLoading::checkAxleWeights(Item& item, Tour& tour, const bool& axle_weights, const Instance& instance, const bool& msg) {
+bool validator::ConstraintsLoading::checkAxleWeights(Item& item, Tour& tour, const bool& axle_weights, const Instance& instance, const bool& msg, const bool check) {
 	if (axle_weights) {
 		const double g = 9.81;
 		long item_T = 0;
@@ -494,21 +502,24 @@ bool validator::ConstraintsLoading::checkAxleWeights(Item& item, Tour& tour, con
 		tour.sum_F += item_F;
 		tour.sum_T += item_T;
 
-		// Check Axle Weight Limits
-		if (force_rear_axle > instance.vehicle.lim_rearAxle * g) {
-			if (msg) std::cerr << "Overloaded Rear Axle of Tour " << tour.id << std::endl;
-			return false;
+		if (check) {
+			// Check Axle Weight Limits
+			if (force_rear_axle > instance.vehicle.lim_rearAxle * g) {
+				if (msg) std::cerr << "Overloaded Rear Axle of Tour " << tour.id << std::endl;
+				return false;
+			}
+
+			if (force_front_axle > instance.vehicle.lim_frontAxle * g) {
+				if (msg) std::cerr << "Overloaded Front Axle of Tour " << tour.id << std::endl;
+				return false;
+			}
+
+			if (force_trailer_axle > instance.vehicle.lim_trailerAxle * g) {
+				if (msg) std::cerr << "Overloaded Trailer Axle of Tour " << tour.id << std::endl;
+				return false;
+			}
 		}
 
-		if (force_front_axle > instance.vehicle.lim_frontAxle * g) {
-			if (msg) std::cerr << "Overloaded Front Axle of Tour " << tour.id << std::endl;
-			return false;
-		}
-
-		if (force_trailer_axle > instance.vehicle.lim_trailerAxle * g) {
-			if (msg) std::cerr << "Overloaded Trailer Axle of Tour " << tour.id << std::endl;
-			return false;
-		}
 	}
   	
 	
@@ -531,8 +542,9 @@ bool validator::ConstraintsLoading::checkBalancedLoading(Item& item, Tour& tour,
 		}
 		// Distribute Mass
 		else {
-			const double width = item.max.y - item.min.y;;
-			const double left_area = (W_half - item.min.y) * width;
+			const double width = item.max.y - item.min.y;
+			const double length = item.max.x - item.min.x;
+			const double left_area = (W_half - item.min.y) * length;
 			const double part = left_area / ((double) item.dimension.w * item.dimension.l);
 			const double mass_left = part * item.mass;
 			tour.mass_L += mass_left;

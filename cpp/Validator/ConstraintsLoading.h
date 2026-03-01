@@ -231,7 +231,7 @@ namespace validator {
 		* @param msg          optional output messages
 		* @return feasibility of item position.
 		*/
-		static bool checkAxleWeights(Item& item, Tour& tour, const bool& axle_weights, const Instance& instance, const bool& msg);
+		static bool checkAxleWeights(Item& item, Tour& tour, const bool& axle_weights, const Instance& instance, const bool& msg, const bool check=true);
 
 		/**
 		* Check if item position does not lead to an exceedence of the permissible load per vehicle half.

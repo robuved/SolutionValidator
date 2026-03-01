@@ -21,7 +21,7 @@ namespace validator {
 		 * @param lim_rearAxle  the limit for rear axle
 		 * @param l_f			the distance between front axle and cargo space
 		 */
-		Vehicle(const unsigned l, const unsigned w, const unsigned h, const double D, const unsigned int load_volume, const unsigned int wheelbase, const double lim_frontAxle, const double lim_rearAxle, const int l_f, const int l_tractor_RA, const double mass_tractor)
+		Vehicle(const unsigned l, const unsigned w, const unsigned h, const double D, const unsigned long long load_volume, const unsigned int wheelbase, const double lim_frontAxle, const double lim_rearAxle, const int l_f, const int l_tractor_RA, const double mass_tractor)
 			: l(l), w(w), h(h), D(D), load_volume(load_volume), wheelbase(wheelbase), lim_frontAxle(lim_frontAxle), lim_rearAxle(lim_rearAxle), l_FA_cargo(l_f),
 			axle_trailer(false), lim_trailerAxle(0), l_kingpin_RA(0), l_kingpin_TA(0), l_cargo_TA(0), l_tractor_RA(l_tractor_RA), l_trailer_TA(0), mass_tractor(mass_tractor), mass_trailer(0) {}
 
@@ -38,7 +38,7 @@ namespace validator {
 		 * @param lim_rearAxle  the limit for rear axle
 		 * @param l_f		    the distance between front axle and cargo space
 		 */
-		Vehicle(const unsigned l, const unsigned w, const unsigned h, const double D, const unsigned int load_volume, const unsigned int wheelbase, const double lim_frontAxle, const double lim_rearAxle, const int l_f)
+		Vehicle(const unsigned l, const unsigned w, const unsigned h, const double D, const unsigned long long load_volume, const unsigned int wheelbase, const double lim_frontAxle, const double lim_rearAxle, const int l_f)
 			: Vehicle(l, w, h, D, load_volume, wheelbase, lim_frontAxle, lim_rearAxle, l_f, 0, 0) {}
 
 		
@@ -62,7 +62,7 @@ namespace validator {
 		* @param mass_tractor    the mass of the truck
 		* @param mass_trailer    the mass of the trailer
 		*/
-		Vehicle(const unsigned l, const unsigned w, const unsigned h, const double D, const unsigned int load_volume, const unsigned int wheelbase, const double lim_frontAxle, const double lim_rearAxle,
+		Vehicle(const unsigned l, const unsigned w, const unsigned h, const double D, const unsigned long long load_volume, const unsigned int wheelbase, const double lim_frontAxle, const double lim_rearAxle,
 			const double lim_trailerAxle, const unsigned int l_kingpin_RA, const unsigned int l_kingpin_TA, const unsigned int l_cargo_TA, const unsigned int l_tractor_RA,
 			const unsigned int l_trailer_TA, const double mass_tractor, const double mass_trailer)
 			: l(l), w(w), h(h), D(D), load_volume(load_volume), wheelbase(wheelbase), lim_frontAxle(lim_frontAxle), lim_rearAxle(lim_rearAxle), l_FA_cargo(0),
@@ -82,7 +82,7 @@ namespace validator {
 		const double		 D;
 
 		/** Volume of Cargo Space */
-		const unsigned int	 load_volume;
+		const unsigned long long	 load_volume;
 
 		// Axle Weight Consideration
 		/** Wheelbase (Distance between Axles) */

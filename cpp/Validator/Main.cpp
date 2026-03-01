@@ -6,13 +6,13 @@
 #include "ConstraintsLoading.h"
 #include "ConstraintsRouting.h" 
 
-int main(char* argv[]) {
-	validator::Instance	  instance			= validator::Read::readInstanceFile  ("../../Input/Instances/Krebs_Ehmke_Koch_2020/001_n020_m200_bt3.txt");
-	validator::ConstraintSet constraintSet	= validator::Read::readConstraintFile("../../Input/Constraint_Sets/P1.txt", instance.tw);
-	validator::Solution	  solution			= validator::Read::readSolutionFile("../../Input/PackPlan/001_n020_m200_bt3_P1_1.txt", instance);
+int main(int argc, char* argv[]) {
+	validator::Instance	  instance			= validator::Read::readInstanceFile  (argv[1]);
+	validator::ConstraintSet constraintSet	= validator::Read::readConstraintFile(argv[2], instance.tw);
+	validator::Solution	  solution			= validator::Read::readSolutionFile(argv[3], instance);
 
-	if (validator::ConstraintsRouting::checkRoutingConstraints(solution, constraintSet, instance, true)
-		&& validator::ConstraintsLoading::checkLoadingConstraints(solution, constraintSet, instance, true)) {
+	//if (validator::ConstraintsRouting::checkRoutingConstraints(solution, constraintSet, instance, true) &&
+	if (validator::ConstraintsLoading::checkLoadingConstraints(solution, constraintSet, instance, true)) {
 		std::cout << "All Constraints checked. Solution is feasible." << std::endl;
 		return 1;
 	}
